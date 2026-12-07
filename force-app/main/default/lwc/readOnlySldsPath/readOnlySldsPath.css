@@ -1,0 +1,6 @@
+/* Strictly enforce read-only behavior */
+.slds-path__link {
+    pointer-events: none;
+    cursor: default;
+    text-decoration: none;
+}

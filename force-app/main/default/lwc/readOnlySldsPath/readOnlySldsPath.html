@@ -1,0 +1,29 @@
+<template>
+    <div class="slds-path" aria-label="Status Path">
+        <div class="slds-grid slds-path__track">
+            <div class="slds-grid slds-path__scroller-container">
+                <div class="slds-path__scroller">
+                    <div class="slds-path__scroller_inner">
+                        <ul class="slds-path__nav" role="listbox" aria-orientation="horizontal">
+                            <template for:each={computedSteps} for:item="step">
+                                <li key={step.value} class={step.cssClass} role="presentation">
+                                    <span class="slds-path__link" role="option" aria-selected={step.isCurrent} tabindex="-1">
+                                        <span class="slds-path__stage">
+                                            <lightning-icon
+                                                icon-name="utility:check"
+                                                size="x-small"
+                                                variant="inverse"
+                                                alternative-text="Complete">
+                                            </lightning-icon>
+                                        </span>
+                                        <span class="slds-path__title">{step.label}</span>
+                                    </span>
+                                </li>
+                            </template>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</template>
