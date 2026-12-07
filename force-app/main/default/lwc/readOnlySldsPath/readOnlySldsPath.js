@@ -1,19 +1,35 @@
 import { LightningElement, api, wire } from 'lwc';
 import { getObjectInfo, getPicklistValues } from 'lightning/uiObjectInfoApi';
+import { getRecord, getFieldValue } from 'lightning/uiRecordApi';
 
 export default class ReadOnlySldsPath extends LightningElement {
-    @api record;        // FlexCard automatically injects the active record object here!
-    @api currentStatus; // Still works if passed manually
-    @api objectApiName = 'Case';
-    @api fieldApiName = 'Status';
+    @api recordId;
+    @api objectApiName; //this is now being passed via the flexcard
+    @api fieldApiName; //this is now being passed via the flexcard
 
     picklistValues = [];
+
+    connectedCallback() {
+        console.log('hello mate 2 testing>>> ' + this.recordId);
+    }
+    get recordField() {
+        return this.objectApiName && this.fieldApiName
+            ? `${this.objectApiName}.${this.fieldApiName}`
+            : null;
+    }
+
+    get fieldsToFetch() {
+        return this.recordField ? [this.recordField] : [];
+    }
+
+    @wire(getRecord, { recordId: '$recordId', fields: '$fieldsToFetch' })
+    wiredRecord;
 
     @wire(getObjectInfo, { objectApiName: '$objectApiName' })
     objectInfo;
 
     get defaultRecordTypeId() {
-        return this.objectInfo?.data?.defaultRecordTypeId;
+        return this.wiredRecord?.data?.recordTypeId || this.objectInfo?.data?.defaultRecordTypeId;
     }
 
     get fieldReference() {
@@ -34,21 +50,10 @@ export default class ReadOnlySldsPath extends LightningElement {
     }
 
     get effectiveStatus() {
-        if (this.currentStatus) {
-            return this.currentStatus;
+        if (this.wiredRecord?.data && this.recordField) {
+            return getFieldValue(this.wiredRecord.data, this.recordField) || null;
         }
-        if (!this.record) {
-            return null;
-        }
-        // Check if nested inside a Data Mapper Extract Path array (e.g., CaseData[0].Status or IntakeFormSection[0].Status__c)
-        for (const key of Object.keys(this.record)) {
-            const val = this.record[key];
-            if (Array.isArray(val) && val.length > 0 && typeof val[0] === 'object') {
-                if (val[0].Status) return val[0].Status;
-                if (val[0].Status__c) return val[0].Status__c;
-            }
-        }
-        return this.record.Status || this.record.Status__c || null;
+        return null;
     }
 
     get computedSteps() {
