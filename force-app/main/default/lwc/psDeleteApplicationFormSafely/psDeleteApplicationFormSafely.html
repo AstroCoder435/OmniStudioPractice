@@ -1,0 +1,37 @@
+<template>
+    <lightning-quick-action-panel header="'Delte Application Form Safely">
+        <div class="slds-p-around_medium">
+            <template lwc:if={loading}>
+                <lightning-spinner alternative-text="loading"></lightning-spinner>
+            </template>
+
+            <template lwc:if={message}>
+                <div class="slds-m-bottom_small">{helperText}</div>
+                <template lwc:if={isAccountContext}>
+                    <lightning-checkbox-group
+                        name="applicationForms"
+                        label="Application Forms"
+                        options={options}
+                        value={selectedIds}
+                        onchange={handleSelectionChagne}>
+                    </lightning-checkbox-group>
+                </template>
+                <template lwc:else>
+                    <lightning-checkbox-group
+                        name="applicationFormSingle"
+                        label="Application Form"
+                        options={options}
+                        value={selectedIds}
+                        disabled>
+                    </lightning-checkbox-group>
+                </template>
+            </template>
+        </div>
+
+        <div slot="footer">
+            <lightning-button label="Cancel" onclick={handleCancel} class="slds-m-right_small"></lightning-button>
+            <lightning-button variant="destructive" label="Delete Safely" onclick={handleCancel} disabled={isDeleteDisabled}></lightning-button>
+
+        </div>
+    </lightning-quick-action-panel>
+</template>
