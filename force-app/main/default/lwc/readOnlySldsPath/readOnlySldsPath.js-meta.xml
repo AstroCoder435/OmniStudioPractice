@@ -10,6 +10,7 @@
         <target>lightningCommunity__Default</target>
     </targets>
     <!--The below is not required on the initial commit... in otherwords this lwc functioned without the recordId property. I need it now because I want to pass a recordId isntead of an entire recordObject-->
+    <!-- This is important if we want to just put the LWC standalone I think.-->
     <targetConfigs>
         <targetConfig targets="lightningCommunity__Default">
             <property name="recordId" type="String" label="Record Id" default="{!recordId}" />
